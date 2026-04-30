@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="forge" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c3542d"/>
+      <stop offset="0.52" stop-color="#e8b85a"/>
+      <stop offset="1" stop-color="#7f9a80"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#forge)"/>
+  <path d="M22 13h17l8 8v30H22z" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M39 13v9h8M27 34h13M27 42h9" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

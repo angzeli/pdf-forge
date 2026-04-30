@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Forge</title>
+  <meta name="description" content="Reshape PDFs privately in your browser with a local-first PDF workbench.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar" aria-label="PDF Forge header">
+      <a class="brand" href="#" aria-label="PDF Forge home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="img">
+            <path d="M9 5.8h10.3l4.7 4.8v15.6H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M19.2 6v5h4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12.7 16.2h6.6M12.7 20.2h4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>PDF Forge</span>
+      </a>
+      <p class="top-note">Local-first PDF workshop</p>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Reshape PDFs privately.</h1>
+          <p class="hero-copy">Merge, split, reorder, rotate, and convert documents directly in your browser &mdash; without uploading your files.</p>
+        </div>
+        <ul class="trust-list" aria-label="Privacy and deployment notes">
+          <li>Private by design</li>
+          <li>No server upload</li>
+          <li>Static GitHub Pages ready</li>
+          <li>Local browser processing</li>
+        </ul>
+      </section>
+
+      <section class="workbench" aria-labelledby="workbench-title">
+        <div class="workbench-header">
+          <div>
+            <p class="section-kicker">PDF Workbench</p>
+            <h2 id="workbench-title">Drop PDFs or images here, then choose how to reshape them.</h2>
+          </div>
+          <div class="workbench-meta" id="libraryStatus">Processing stays local; CDN tools power previews and exports.</div>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M15 5h13l8 8v30H15z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M28 5v9h8M18.5 29.5h11M18.5 35h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Drop PDF or image files here</strong>
+            <span>or choose files</span>
+          </div>
+          <label class="file-button" for="fileInput">Choose files</label>
+          <input id="fileInput" type="file" accept=".pdf,image/png,image/jpeg,image/jpg,image/webp" multiple>
+          <p>PDF, PNG, JPG, JPEG, WebP</p>
+        </div>
+
+        <div class="tool-bar" aria-label="PDF tools">
+          <button class="tool-chip is-active" type="button" data-tool="merge">Merge</button>
+          <button class="tool-chip" type="button" data-tool="split">Split</button>
+          <button class="tool-chip" type="button" data-tool="extract">Extract</button>
+          <button class="tool-chip danger" type="button" data-tool="delete">Delete</button>
+          <button class="tool-chip" type="button" data-tool="reorder">Reorder</button>
+          <button class="tool-chip" type="button" data-tool="rotate">Rotate</button>
+          <button class="tool-chip" type="button" data-tool="imagesToPdf">Images &rarr; PDF</button>
+          <button class="tool-chip" type="button" data-tool="pdfToImages">PDF &rarr; Images</button>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="page-workspace" aria-label="Page thumbnails">
+            <div class="file-summary">
+              <div>
+                <strong id="fileSummary">No document loaded</strong>
+                <span id="privacyLine">Processing locally in this browser.</span>
+              </div>
+              <div class="summary-actions">
+                <button class="ghost-button" type="button" id="selectAllButton">Select all</button>
+                <button class="ghost-button" type="button" id="clearButton">Clear</button>
+              </div>
+            </div>
+            <div class="thumb-grid empty" id="thumbnailGrid" aria-live="polite">
+              <div class="empty-state">
+                <span class="empty-mark" aria-hidden="true">PDF</span>
+                <h3>A quiet bench for busy documents.</h3>
+                <p>Open one PDF to edit pages, several PDFs to merge, or a stack of images to forge a new PDF.</p>
+              </div>
+            </div>
+            <p class="drag-hint" id="dragHint">Drag thumbnails to reorder pages. Select pages for extract, delete, rotate, split, or image export.</p>
+          </section>
+
+          <aside class="action-panel" aria-label="Workbench actions">
+            <div class="status-card">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div>
+                <strong id="statusTitle">Ready</strong>
+                <p id="statusText">All file processing happens in this browser. Nothing is uploaded by this project.</p>
+              </div>
+            </div>
+
+            <div class="context-card">
+              <div class="panel-title-row">
+                <h3 id="panelTitle">Merge documents</h3>
+                <button class="link-button" type="button" id="deselectButton">Deselect</button>
+              </div>
+              <p id="selectionText">0 pages selected</p>
+
+              <div class="split-controls hidden" id="splitControls">
+                <label for="rangeInput">Page ranges</label>
+                <input id="rangeInput" type="text" placeholder="1-3, 5, 8-10">
+                <p>Use comma-separated ranges. Multiple ranges download as a ZIP.</p>
+              </div>
+
+              <div class="format-controls hidden" id="formatControls">
+                <label for="imageFormat">Image export format</label>
+                <select id="imageFormat">
+                  <option value="png">PNG</option>
+                  <option value="jpeg">JPG</option>
+                </select>
+              </div>
+
+              <div class="button-stack">
+                <button class="primary-button" type="button" id="primaryAction">Export PDF</button>
+                <button class="secondary-button" type="button" id="rotateLeftButton">Rotate left</button>
+                <button class="secondary-button" type="button" id="rotateRightButton">Rotate right</button>
+              </div>
+            </div>
+
+            <div class="output-card">
+              <h3>Output</h3>
+              <label for="filenameInput">Filename</label>
+              <input id="filenameInput" type="text" value="PDF_Forge_output.pdf">
+              <p id="outputText">Choose a file to begin.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="feature-groups" aria-label="PDF Forge feature groups">
+        <article>
+          <span class="feature-icon" aria-hidden="true">01</span>
+          <h2>Document tools</h2>
+          <p>Merge PDFs · Split by range · Extract pages · Delete pages · Reorder pages · Rotate pages</p>
+        </article>
+        <article>
+          <span class="feature-icon" aria-hidden="true">02</span>
+          <h2>Conversion tools</h2>
+          <p>Images to PDF · PDF to images</p>
+        </article>
+      </section>
+
+      <section class="privacy-band" aria-label="Privacy and libraries">
+        <p><strong>Browser-only by design.</strong> PDF Forge runs locally in your browser. No files are uploaded by this project.</p>
+        <p>The page uses CDN browser libraries for PDF manipulation, previews, and ZIP downloads, making it suitable for GitHub Pages.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built by Angze &ldquo;Squiddy&rdquo; Li.</p>
+      <p>PDF Forge runs locally in your browser. No files are uploaded by this project.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

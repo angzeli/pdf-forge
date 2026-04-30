@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="forge" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#c3542d"/>
-      <stop offset="0.52" stop-color="#e8b85a"/>
-      <stop offset="1" stop-color="#7f9a80"/>
-    </linearGradient>
+    <radialGradient id="glow" cx="35%" cy="28%" r="72%">
+      <stop offset="0" stop-color="#e8b85a"/>
+      <stop offset="0.48" stop-color="#c3542d"/>
+      <stop offset="0.78" stop-color="#7f9a80"/>
+      <stop offset="1" stop-color="#8f371d"/>
+    </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="18" fill="url(#forge)"/>
-  <path d="M22 13h17l8 8v30H22z" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M39 13v9h8M27 34h13M27 42h9" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="128" height="128" rx="30" fill="#fffaf2"/>
+  <circle cx="64" cy="64" r="45" fill="url(#glow)"/>
+  <path d="M47 94V35h22c15 0 25 9 25 23s-10 23-25 23h-9v13H47Zm13-27h9c7 0 11-3.5 11-9s-4-9-11-9h-9v18Z" fill="#fffdf8"/>
 </svg>
